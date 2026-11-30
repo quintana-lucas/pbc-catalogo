@@ -19,6 +19,12 @@ Las fotos están en `img/` con nombres listos para URL (minúsculas, sin tildes 
 
 `tartas.jpg` es una foto grupal de varias tartas. Se usa en las tartas sin foto propia hasta tener fotos específicas.
 
+## Formato de las fotos
+
+Cada card muestra la foto en una zona 4:3 (`aspect-ratio: 4 / 3` en `plantilla/index.html`), así que las fotos de `img/` están recortadas a 4:3 y achicadas a 800×600 px, JPG calidad 82 (menos de 150 KB cada una).
+
+Las versiones sin recortar están en `img/backup/` con el mismo nombre. `build.py` no publica esa carpeta. Para volver a una versión original, copiá el archivo de `img/backup/` sobre `img/`.
+
 ## Productos sin foto
 
 Wok de Pollo, Spaghetti italiano, Pastel de pollo, Risotto de remolacha, Chipa relleno de vacío, Chipa panceta y queso ahumado, Chipa rellenos de bondiola, Chipa clásico, Mini foccaccias, Pan de masa madre, Sopa de calabaza, Sopa de choclo y Sopa de arvejas. Se muestran con el emoji hasta que haya foto.
