@@ -70,13 +70,9 @@
   .foto.rota img { display: none; }
   .foto.rota .sin-foto { display: inline; }
   /* Posición absoluta: Safari de iOS viejos calculaba mal el 100% de alto dentro de la grilla y la foto se salía */
-  /* El margen blanco se hace con inset (no con padding) para poder redondear la foto: las esquinas de arriba
-     se redondean más que la tarjeta para que el margen se vea continuo. object-fit: cover (las fotos ya son 4:3)
-     evita franjas a los costados, donde la curva no empalmaría con el borde de la foto. */
-  .foto img {
-    position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover;
-    border-radius: 24px 24px 0 0;
-  }
+  /* La foto ocupa todo el espacio y toma la forma redondeada de la tarjeta (overflow: hidden). Las fotos son 4:3, así
+     que llenan la caja; si alguna tiene otra proporción, contain la muestra completa y el fondo blanco hace de margen. */
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .cuerpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
   .cuerpo h3 { margin: 0; font-size: 1.1rem; }
   .pres { color: var(--suave); font-size: .9rem; font-weight: 600; }
