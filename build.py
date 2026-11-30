@@ -673,7 +673,8 @@ def main():
         (SALIDA / nombre).write_text(contenido, encoding="utf-8")
     # Copia de los productos publicados: la próxima corrida la compara con la planilla.
     (SALIDA / "productos.json").write_text(json.dumps(productos, ensure_ascii=False), encoding="utf-8")
-    shutil.copytree(RAIZ / "img", SALIDA / "img")
+    # img/backup/ guarda los originales sin recortar: no se publican
+    shutil.copytree(RAIZ / "img", SALIDA / "img", ignore=shutil.ignore_patterns("backup"))
     shutil.copytree(RAIZ / "assets", SALIDA / "assets")
     # Google y algunos navegadores buscan el ícono en /favicon.ico aunque la página diga otra ruta
     shutil.copy(RAIZ / "assets" / "favicon.ico", SALIDA / "favicon.ico")
